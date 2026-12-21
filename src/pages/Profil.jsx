@@ -21,6 +21,7 @@ export default function Profil() {
           <dl className="info-list">
             <dt>ID</dt><dd className="mono">{me.id}</dd>
             <dt>Username</dt><dd>{me.username}</dd>
+            <dt>Role</dt><dd><span className={`badge ${me.role === 'admin' ? 'role-admin' : ''}`}>{me.role}</span></dd>
             <dt>Token berlaku</dt><dd>{new Date(me.berlakuSampai).toLocaleString('id-ID')}</dd>
           </dl>
         </div>

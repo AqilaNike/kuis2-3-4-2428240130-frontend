@@ -3,7 +3,7 @@ import { useAuth } from '@/context/AuthContext.jsx';
 import { NAMA, NPM } from '@/config.js';
 
 export default function Layout() {
-  const { isLoggedIn, user, logout } = useAuth();
+  const { isLoggedIn, isAdmin, user, logout } = useAuth();
   const navigate = useNavigate();
 
   const keluar = () => {
@@ -39,7 +39,7 @@ export default function Layout() {
           <div className="akun">
             {isLoggedIn ? (
               <>
-                <span className="akun-info">{user.username}</span>
+                <span className="akun-info">{user.username} <span className={`badge ${isAdmin ? 'role-admin' : ''}`}>{user.role}</span></span>
                 <button className="btn tipis kecil" onClick={keluar}>Keluar</button>
               </>
             ) : (

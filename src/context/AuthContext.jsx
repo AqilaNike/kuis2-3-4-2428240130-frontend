@@ -34,7 +34,7 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(() => {
     const user = token ? decodeToken(token) : null;
-    return { token, user, isLoggedIn: !!user, login, logout };
+    return { token, user, isLoggedIn: !!user, isAdmin: user?.role === 'admin', login, logout };
   }, [token, login, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

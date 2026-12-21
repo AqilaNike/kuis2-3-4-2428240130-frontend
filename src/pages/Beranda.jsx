@@ -20,7 +20,7 @@ export default function Beranda() {
         <p className="hero-sub">Kelola tugas, kategori, dan progres harian dalam satu ruang kerja gelap bergaya monokrom.</p>
       </section>
 
-      {isLoggedIn && <div className="sukses">Halo, <b>{user.username}</b>! Selamat datang kembali.</div>}
+      {isLoggedIn && <div className="sukses">Halo, <b>{user.username}</b>! Anda masuk sebagai <b>{user.role}</b>.</div>}
       <div className="beranda-grid">
         <div className="kartu">
           <span className="kartu-idx">01</span>

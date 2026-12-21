@@ -10,7 +10,7 @@ const tglIndo = (iso) =>
   new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function Tugas() {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, isAdmin } = useAuth();
 
   const [hasil, setHasil] = useState({ data: [], currentPage: 1, totalData: 0, totalPages: 1 });
   const [filter, setFilter] = useState({ prioritas: '', selesai: '', sort: '-createdAt' });
@@ -150,7 +150,7 @@ export default function Tugas() {
                     <td className="kanan nowrap">
                       <div className="aksi-tabel">
                         <Link className="btn kecil" to={`/tugas/${t._id}/edit`}>Edit</Link>
-                        <button className="btn kecil bahaya" onClick={() => setHapus(t)}>Hapus</button>
+                        {isAdmin && <button className="btn kecil bahaya" onClick={() => setHapus(t)}>Hapus</button>}
                       </div>
                     </td>
                   )}
